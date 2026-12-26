@@ -50,6 +50,19 @@ a:hover {
 
 img { display: block; max-width: 100%; }
 
+/* ---------- Focus visibility ---------- */
+a:focus-visible,
+button:focus-visible,
+[role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.menu-tab:focus-visible,
+.cal-cell:focus-visible {
+  outline-offset: -2px;
+}
+
 /* ---------- Navbar ---------- */
 .navbar {
   position: sticky;
@@ -372,7 +385,7 @@ footer span {
   position: relative;
   height: 100vh;
   min-height: 560px;
-  background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1400&q=80&auto=format&fit=crop');
+  background-image: url('images/hero-bg.jpg');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -701,12 +714,42 @@ footer span {
   border-bottom-color: var(--gold);
 }
 
-.tab-panel {
-  display: none;
+/* Print button (menu page) */
+.menu-actions {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 0;
+  display: flex;
+  justify-content: flex-end;
 }
 
-.tab-panel.active {
+.menu-print {
+  background: none;
+  border: 1px solid var(--gold-dim);
+  border-radius: 3px;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-print:hover {
+  background: rgba(200, 146, 42, 0.12);
+  color: var(--gold-light);
+}
+
+/* Panels are shown/hidden via the `hidden` attribute (menu.js toggles
+   panel.hidden); re-assert display so the attribute still wins. */
+.tab-panel {
   display: block;
+}
+
+.tab-panel[hidden] {
+  display: none;
 }
 
 .brunch-hours-note {
@@ -785,6 +828,14 @@ footer span {
 }
 
 .cal-cell {
+  /* Calendar cells are <button>s for keyboard access — reset the
+     UA button styles so they look like the old <div> cells. */
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-align: left;
+  border: none;
+  width: 100%;
   background: var(--bg-card);
   min-height: 56px;
   padding: 0.4rem 0.5rem;
@@ -865,6 +916,27 @@ footer span {
 /* ========================================
    RESPONSIVE — NEW SECTIONS
    ======================================== */
+
+/* Tablet / small laptop */
+@media (max-width: 900px) {
+  .landing-hero {
+    height: 85vh;
+  }
+
+  .about-section,
+  .whats-on-section,
+  .promos-section {
+    padding: 3.5rem 0;
+  }
+
+  .about-section__inner {
+    gap: 2.5rem;
+  }
+
+  .menu-tab {
+    padding: 1rem 1.35rem;
+  }
+}
 
 @media (max-width: 680px) {
   .navbar__links {
@@ -1084,4 +1156,67 @@ footer span {
   font-size: 0.875rem;
   text-align: center;
   padding: 1rem 0;
+}
+
+/* ========================================
+   PRINT — menu page (all tabs on paper)
+   ======================================== */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  /* Light theme: swap the dark custom properties for paper-friendly ones */
+  :root {
+    --bg:          #ffffff;
+    --bg-surface:  #ffffff;
+    --bg-card:     #ffffff;
+    --gold:        #7a5518;
+    --gold-light:  #5c400f;
+    --gold-dim:    #a8853e;
+    --text:        #1c1c1c;
+    --text-muted:  #55504a;
+    --border:      #d8d2c6;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .navbar,
+  footer,
+  .landing-hero,
+  .menu-tabs,
+  .menu-actions {
+    display: none !important;
+  }
+
+  .page-hero {
+    background: none;
+    border-bottom: 2px solid var(--gold-dim);
+    padding: 0 0 1rem;
+    text-align: left;
+  }
+
+  main {
+    padding: 1.5rem 0 0;
+  }
+
+  /* Every menu tab prints, not just the active one */
+  .tab-panel[hidden] {
+    display: block !important;
+  }
+
+  .tab-panel + .tab-panel {
+    margin-top: 2.5rem;
+  }
+
+  .menu-item,
+  .event-card {
+    break-inside: avoid;
+  }
+
+  .section-subtitle {
+    break-after: avoid;
+  }
 }

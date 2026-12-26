@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Axis — Junction's Oldest Bar</title>
+  <meta name="description" content="Axis is Junction's oldest bar — pouring pints, live music, trivia night, and weekend brunch at 3048 Dundas Street West since 1987." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <meta property="og:site_name" content="Axis" />
+  <meta property="og:title" content="Axis — Junction's Oldest Bar" />
+  <meta property="og:description" content="Live music, trivia night, board games, and weekend brunch at 3048 Dundas Street West since 1987." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero-bg.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Axis — Junction's Oldest Bar" />
+  <meta name="twitter:description" content="Live music, trivia night, board games, and weekend brunch at 3048 Dundas Street West since 1987." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d0d0d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23c8922a' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,7 +22,7 @@
   <!-- ===== Navbar ===== -->
   <nav class="navbar">
     <a href="index.html" class="navbar__brand">Axis</a>
-    <button class="navbar__toggle" aria-label="Toggle menu" onclick="toggleNav()">
+    <button class="navbar__toggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleNav()">
       <span></span><span></span><span></span>
     </button>
     <ul class="navbar__links" id="nav-links">
@@ -58,8 +69,10 @@
       </div>
       <div class="about-section__image">
         <img
-          src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80&auto=format&fit=crop"
+          src="images/axis-bar.jpg"
           alt="Axis bar interior"
+          width="800"
+          height="600"
           loading="lazy"
         />
       </div>
@@ -135,11 +148,7 @@
     <p style="margin-top:0.4rem;">Please drink responsibly. Must be of legal drinking age.</p>
   </footer>
 
-  <script>
-    function toggleNav() {
-      document.getElementById('nav-links').classList.toggle('open');
-    }
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
